@@ -1,0 +1,46 @@
+import { BarChart3, FolderOpen, LayoutGrid, ListChecks, Receipt, Settings, WalletCards } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+const navItems = [
+  { label: "Dashboard", icon: LayoutGrid, active: true },
+  { label: "Receipts", icon: Receipt, active: false },
+  { label: "Expenses", icon: WalletCards, active: false },
+  { label: "Categories", icon: ListChecks, active: false },
+  { label: "Analytics", icon: BarChart3, active: false },
+  { label: "Settings", icon: Settings, active: false },
+];
+
+export function Sidebar() {
+  return (
+    <aside className="lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:border-r lg:border-slate-200 lg:bg-white">
+      <div className="flex h-full flex-col p-4">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <p className="inline-flex items-center gap-2 text-lg font-semibold tracking-tight text-slate-900">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+              <FolderOpen className="h-4 w-4" aria-hidden="true" />
+            </span>
+            ReceiptAI
+          </p>
+          <p className="mt-1 text-xs text-slate-500">AI Receipt Manager</p>
+        </div>
+
+        <nav className="mt-4 space-y-1.5">
+          {navItems.map((item) => (
+            <button
+              key={item.label}
+              className={cn(
+                "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
+                item.active
+                  ? "bg-emerald-50 text-emerald-800"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+              )}
+            >
+              <item.icon className="h-4 w-4" aria-hidden="true" />
+              {item.label}
+            </button>
+          ))}
+        </nav>
+      </div>
+    </aside>
+  );
+}

@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Receipt Manager
 
-## Getting Started
+Production-focused receipt app with secure authentication, per-user authorization, AI extraction (image + PDF fallback), and analytics.
 
-First, run the development server:
+## Stack
+
+- Next.js App Router + TypeScript
+- Tailwind + reusable shadcn-style components
+- MongoDB + Mongoose
+- Simple signed-cookie auth (email/password)
+- OpenAI Responses API (Vision + PDF parsing fallback)
+- Chart.js analytics
+
+## Setup
+
+```bash
+npm install
+cp .env.example .env.local
+```
+
+Set env values in `.env.local`:
+
+```env
+MONGODB_URI=...
+OPENAI_API_KEY=...
+AUTH_SECRET=...
+```
+
+Run:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Security and Auth
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- Registration route: `POST /api/auth/register`
+- Login route: `POST /api/auth/login`
+- Logout route: `POST /api/auth/logout`
+- Protected routes via `proxy.ts` for `/dashboard` and key APIs
+- Per-user authorization in server actions and API routes (`requireAuthSession`)
+- Input validation with `zod` and string sanitization (`sanitize-html`)
+- Rate limits (in-memory) on:
+  - `POST /api/upload`
+  - `POST /api/extract`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## PDF Pipeline (Robust)
 
-## Learn More
+`/api/extract` behavior:
 
-To learn more about Next.js, take a look at the following resources:
+1. Image receipts: sends image to OpenAI Vision.
+2. PDF receipts:
+   - Primary: sends PDF directly to OpenAI (OCR + structured parse).
+   - Fallback: extracts text with `pdf-parse`, then asks OpenAI to structure it.
+3. Output always validated and normalized.
+4. Includes confidence metadata:
+   - `extractionConfidence` (0 to 1)
+   - `needsReview` boolean
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Product UX Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Search, category/date filters, needs-review filter
+- Pagination
+- CSV export (`/api/receipts/export`)
+- Bulk delete (`/api/receipts/bulk`)
+- Confidence and review badges per receipt
+- Improved loading, empty, and error states
+- Accessible labels and keyboard-friendly controls
 
-## Deploy on Vercel
+## Database and Operations
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Indexes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Receipt indexes are defined in schema and migration script for production query performance.
+
+Run index migration:
+
+```bash
+npm run migrate:indexes
+```
+
+### Migration strategy
+
+- Keep additive schema changes first (new fields optional/defaulted).
+- Add indexes through migration scripts, then deploy app code.
+- Backfill data in separate migration jobs when needed.
+
+### Backup plan
+
+- Use managed MongoDB automated backups (daily snapshots + point-in-time recovery).
+- Keep retention at least 7–30 days for production.
+- Test restore quarterly in staging.
+- Store backup runbook with restore owner/on-call contact.
+
+## Main Routes
+
+- `/register` and `/login` for auth
+- `/dashboard` for upload, extraction, management, and analytics
+
+## Notes
+
+- Rate limiting is in-memory for this starter; move to Redis/Upstash in multi-instance production.
+- CSV export currently respects search/category filters.
+- Replace local upload with cloud object storage (S3/UploadThing) for scale.
+- If auth appears stale in local dev, clear the `app_session` cookie and sign in again.
