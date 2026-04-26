@@ -161,3 +161,9 @@ export async function listReceiptsForExport(input: { userId: string; search?: st
   await connectDb();
   return Receipt.find(filter).sort({ date: -1 }).lean();
 }
+
+export async function listReceiptsForUser(userId: string) {
+  await connectDb();
+  const rows = await Receipt.find({ userId }).sort({ date: -1 }).lean();
+  return rows.map((row) => mapReceiptRow(row as unknown as Record<string, unknown>));
+}

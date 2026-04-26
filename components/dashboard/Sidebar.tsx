@@ -1,16 +1,22 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { BarChart3, FolderOpen, LayoutGrid, ListChecks, Receipt, Settings, WalletCards } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const navItems = [
-  { label: "Dashboard", icon: LayoutGrid, active: true },
-  { label: "Receipts", icon: Receipt, active: false },
-  { label: "Expenses", icon: WalletCards, active: false },
-  { label: "Categories", icon: ListChecks, active: false },
-  { label: "Analytics", icon: BarChart3, active: false },
-  { label: "Settings", icon: Settings, active: false },
+  { label: "Dashboard", icon: LayoutGrid, href: "/dashboard" },
+  { label: "Receipts", icon: Receipt, href: "/receipts" },
+  { label: "Expenses", icon: WalletCards, href: "#" },
+  { label: "Categories", icon: ListChecks, href: "#" },
+  { label: "Analytics", icon: BarChart3, href: "#" },
+  { label: "Settings", icon: Settings, href: "#" },
 ];
 
 export function Sidebar() {
+  const pathname = usePathname();
+
   return (
     <aside className="lg:fixed lg:inset-y-0 lg:left-0 lg:w-64 lg:border-r lg:border-slate-200 lg:bg-white">
       <div className="flex h-full flex-col p-4">
@@ -26,18 +32,19 @@ export function Sidebar() {
 
         <nav className="mt-4 space-y-1.5">
           {navItems.map((item) => (
-            <button
+            <Link
               key={item.label}
+              href={item.href}
               className={cn(
                 "flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-all duration-200",
-                item.active
+                pathname === item.href || (item.href !== "#" && pathname.startsWith(item.href))
                   ? "bg-emerald-50 text-emerald-800"
                   : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
               )}
             >
               <item.icon className="h-4 w-4" aria-hidden="true" />
               {item.label}
-            </button>
+            </Link>
           ))}
         </nav>
       </div>

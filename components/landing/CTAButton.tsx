@@ -26,7 +26,7 @@ export function CTAButton({ children, variant = "primary", className }: CTAButto
   return (
     <Button
       className={cn(
-        "h-11 rounded-2xl bg-emerald-600 px-6 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:bg-emerald-500",
+        "h-11 rounded-2xl bg-indigo-600 px-6 text-[15px] font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.01] hover:bg-indigo-500",
         className,
       )}
     >

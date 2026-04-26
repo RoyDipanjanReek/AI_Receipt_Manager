@@ -8,7 +8,7 @@ import { AuthControls } from "@/components/AuthControls";
 export function AppHeader() {
   const pathname = usePathname();
 
-  if (pathname === "/" || pathname.startsWith("/dashboard")) {
+  if (pathname === "/" || pathname.startsWith("/dashboard") || pathname.startsWith("/receipts")) {
     return null;
   }
 

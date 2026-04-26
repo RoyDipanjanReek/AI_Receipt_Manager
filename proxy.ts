@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME } from "@/lib/auth-constants";
 
-const protectedPaths = ["/dashboard"];
+const protectedPaths = ["/dashboard", "/receipts"];
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -30,5 +30,5 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/dashboard/:path*", "/api/upload/:path*", "/api/extract/:path*", "/api/receipts/:path*"],
+  matcher: ["/dashboard/:path*", "/receipts/:path*", "/api/upload/:path*", "/api/extract/:path*", "/api/receipts/:path*"],
 };
