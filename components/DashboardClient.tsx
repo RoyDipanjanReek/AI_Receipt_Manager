@@ -140,7 +140,7 @@ export function DashboardClient({ initialData, userLabel }: DashboardClientProps
               <article className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <h3 className="text-base font-semibold text-slate-900">Top Categories</h3>
                 <p className="mt-1 text-sm text-slate-600">Breakdown of spending by category.</p>
-                <div className="mt-4 h-[220px]">
+                <div className="mt-4 h-55">
                   <Doughnut
                     data={{
                       labels: data.analytics.categoryData.map((item) => item.label),

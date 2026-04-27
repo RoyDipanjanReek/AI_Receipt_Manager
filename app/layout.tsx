@@ -5,6 +5,7 @@ import { Inter } from "next/font/google";
 import { AppProviders } from "@/components/AppProviders";
 import { AppHeader } from "@/components/AppHeader";
 import { AppShell } from "@/components/AppShell";
+import { Navbar } from "@/components/dashboard/Navbar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -27,6 +28,13 @@ export default async function RootLayout({
         <AppProviders>
           <AppShell>
             <AppHeader />
+            {/* <Navbar
+              searchValue=""
+              onSearchChange={() => {}}
+              onSearchSubmit={() => {}}
+              onOpenUpload={() => {}}
+              userLabel=""
+            /> */}
             <main className="flex-1 pb-12 pt-2">{children}</main>
           </AppShell>
         </AppProviders>

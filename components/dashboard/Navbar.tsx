@@ -13,7 +13,7 @@ export function Navbar({ searchValue, onSearchChange, onSearchSubmit, onOpenUplo
   return (
     <header className="sticky top-0 z-20 border-b border-slate-200 bg-white/90 px-4 py-3 backdrop-blur-md sm:px-6">
       <div className="flex flex-wrap items-center justify-end gap-2">
-        <div className="flex h-10 min-w-[220px] items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 sm:min-w-[300px]">
+        <div className="flex h-10 min-w-55 items-center gap-2 rounded-xl border border-slate-300 bg-white px-3 sm:min-w-75">
           <Search className="h-4 w-4 text-slate-500" aria-hidden="true" />
           <input
             value={searchValue}
